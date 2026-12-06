@@ -8,15 +8,17 @@ in
   users.users.${username} = {
     isNormalUser = true;
     description = fullName;
-    extraGroups = [ "wheel" "networkmanager" "adbusers" ];
+    extraGroups = [ "wheel" "networkmanager" "adbusers" "dialout" ];
   };
 
   home-manager.users.${username} = {
     imports = [
-      ../modules/umbriel.nix
-      ../modules/niri.nix
-      ../modules/noctalia.nix
-      ../modules/pkgslazy.nix
+      ../modules/home/niri.nix
+      ../modules/home/udiskie.nix
+      ../modules/home/noctalia.nix
+      ../modules/home/pkgslazy.nix
+      ../modules/home/vr/vapor.nix
+      ../modules/home/vr/monado-hotplug.nix
     ];
 
     home.username = username;

@@ -9,11 +9,15 @@
       inputs.noctalia-greeter.nixosModules.default
       inputs.umbriel.nixosModules.default
       # Import modularized desktop configuration
-      ../../modules/desktop/boot.nix
-      ../../modules/desktop/hardware.nix
-      ../../modules/desktop/services.nix
-      ../../modules/desktop/multimedia.nix
-      ../../modules/desktop/windowing.nix
-      ../../modules/desktop/system.nix
+      ../../modules/nixos/desktop/boot.nix
+      ../../modules/nixos/desktop/hardware.nix
+      ../../modules/nixos/desktop/services.nix
+      ../../modules/nixos/desktop/multimedia.nix
+      ../../modules/nixos/desktop/windowing.nix
+      ../../modules/nixos/desktop/system.nix
+      ../../modules/nixos/vr/monado.nix
     ];
+  nixpkgs.overlays = [
+    (import ../../overlays/monado-hotplug.nix)
+  ];
 }

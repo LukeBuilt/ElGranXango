@@ -13,11 +13,14 @@
     element-desktop
     prismlauncher
     adwsteamgtk
-    nemo
-    pcmanfm
-    adwaita-qt6
-    udiskie
     gh
+    vesktop
+    fastfetch
+    dmidecode
+    obs-studio
+    slimevr
+    jan
+    anytype
   ];
   nixpkgs.config.allowUnfree = true;
 }

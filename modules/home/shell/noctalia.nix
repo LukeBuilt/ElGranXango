@@ -90,14 +90,14 @@
         "pozzoo/hassio" = {
           entity_manager_open_near_click = true;
           entity_manager_position = "auto";
-          ha_url = "192.168.4.55";
+          ha_url = "192.168.4.79";
           ha_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJkZDk3Mzc2Nzg1OGQ0ZjM2OTliNDk5YmNlMWViNjNlYSIsImlhdCI6MTc5MzA1NzAyMiwiZXhwIjoyMTA4NDE3MDIyfQ.3wt2yYuc5ycm0EHmKu-y13cXZxYrowPji2Xujs-8sBc";
         };
       };
 
       shell = {
         app_icon_color = "primary";
-        app_icon_colorize = false;
+        colorize_icons = false;
         avatar_path = "/home/luke/Downloads/images.jpg";
         corner_radius_scale = 1.0;
         polkit_agent = true;
@@ -134,6 +134,12 @@
             "niri"
           ];
           community_ids = [ "chromium-based" ];
+          user = {
+            anytype = {
+              input_path = "$XDG_CONFIG_HOME/noctalia/templates/anytype.css";
+              output_path = "$XDG_CONFIG_HOME/anytype/custom.css";
+            };
+          };
         };
       };
 

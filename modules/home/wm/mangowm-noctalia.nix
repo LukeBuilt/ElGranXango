@@ -1,7 +1,6 @@
 { inputs, config, ... }: {
   imports = [
     inputs.mangowm.hmModules.mango
-    inputs.noctalia.homeModules.default
   ];
 
   wayland.windowManager.mango = {
@@ -152,95 +151,6 @@
         "NONE,XF86AudioPrev,spawn,playerctl previous"
         "NONE,XF86AudioPlay,spawn,playerctl play-pause"
       ];
-    };
-  };
-
-  programs.noctalia = {
-    enable = true;
-    settings = {
-      bar = {
-        order = [ "default" ];
-
-        default = {
-          center = [ ];
-          concave_edge_corners = false;
-          end = [
-            "tray"
-            "notifications"
-            "clipboard"
-            "bluetooth"
-            "battery"
-            "network"
-            "volume"
-            "brightness"
-            "group:g1"
-          ];
-          margin_ends = 0;
-          radius = 0;
-          start = [ "launcher" "workspaces" "taskbar" ];
-          widget_spacing = 12;
-
-          capsule_group = [
-            {
-              accordion = false;
-              accordion_direction = "end";
-              border_width = 1.0;
-              enabled = true;
-              fill = "surface_variant";
-              id = "g1";
-              members = [ "clock" "control-center" ];
-              opacity = 1.0;
-              padding = 6.0;
-            }
-          ];
-        };
-      };
-
-      shell = {
-        app_icon_color = "primary";
-        app_icon_colorize = true;
-        corner_radius_scale = 0.0;
-        telemetry_enabled = true;
-
-        panel = {
-          open_near_click_control_center = true;
-          open_near_click_session = true;
-        };
-      };
-
-      theme = {
-        source = "wallpaper";
-
-        templates = {
-          builtin_ids = [ "gtk3" "gtk4" "kcolorscheme" "qt" ];
-        };
-      };
-
-      widget = {
-        clock = {
-          format = "{:%a %b %-d %-I:%M %p}";
-        };
-
-        control-center = {
-          glyph = "components";
-        };
-
-        network = {
-          show_label = false;
-        };
-
-        taskbar = {
-          show_window_title = true;
-        };
-
-        volume = {
-          show_label = false;
-        };
-
-        workspaces = {
-          hide_when_empty = true;
-        };
-      };
     };
   };
 }

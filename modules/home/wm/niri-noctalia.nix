@@ -13,8 +13,16 @@
     pkgs.adw-gtk3
     pkgs.papirus-icon-theme
     pkgs.vimix-cursors
-    wl-clipboard-rs
+    pkgs.wl-clipboard-rs
   ];
+
+  home.pointerCursor = {
+    gtk.enable = true;
+    name = "Vimix-cursors";
+    package = pkgs.vimix-cursors;
+    x11.enable = true;
+    size = 24;
+  };
 
   xdg.configFile."niri/config.kdl" = {
     force = true;
@@ -24,6 +32,11 @@
         warp-mouse-to-focus
       }
 
+      cursor {
+          xcursor-theme "Vimix-cursors"
+          xcursor-size 24
+      }
+
       environment {
         XDG_CURRENT_DESKTOP "niri"
         QT_QPA_PLATFORM "wayland"
@@ -31,7 +44,7 @@
         QT_QPA_PLATFORMTHEME "qt6ct"
       }
 
-      //include "/home/luke/.config/niri/noctalia.kdl"
+      include "/home/luke/.config/niri/noctalia.kdl"
 
       screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
@@ -50,6 +63,13 @@
         default-column-width { fixed 1080; }
         default-window-height { fixed 920; }
       }
+
+      // Square corners for some apps
+      window-rule {
+          match app-id="steam"
+          geometry-corner-radius 0
+      }
+
 
       // Blur behind windows, using the content behind them rather than the wallpaper.
       window-rule {
@@ -76,7 +96,7 @@
         // === System & Overview ===
         Mod+D repeat=false { toggle-overview; }
         Mod+Tab repeat=false { toggle-overview; }
-        Mod+Shift+Slash { show-hotkey-overlay; }
+        Mod+Shift+Slash { spawn "noctalia" "msg" "panel-toggle" "kenn/keybind-cheatsheet:cheatsheet"; } //show-hotkey-overlay;
         Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
         Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
         Mod+Comma { spawn-sh "noctalia msg settings-toggle"; }
@@ -258,6 +278,9 @@
           match app-id=r#"^com\.mitchellh\.ghostty$"#
           match app-id=r#"^dev\.zed\.Zed$"#
           match app-id=r#"^org\.gnome\.Nautilus$"#
+          match app-id=r#"^anytype$"#
+
+          draw-border-with-background false
 
           opacity 0.90
 
@@ -277,6 +300,19 @@
               color "#00000070"
           }
       }
+      window-rule {
+          match app-id=r#"^App\.py$"# title="^TuxTalk Recording$"
+
+          open-floating true
+
+          shadow {
+              on
+          }
+          background-effect {
+              blur false
+          }
+      }
+
 
       layout {
         gaps 8

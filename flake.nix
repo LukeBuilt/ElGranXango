@@ -61,6 +61,7 @@
           home-manager.nixosModules.default
           {
             home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.useGlobalPkgs = true;
 
             nixpkgs.overlays = [
               nix-cachyos-kernel.overlays.pinned

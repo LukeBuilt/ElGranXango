@@ -41,6 +41,25 @@
     wget
     inputs.app-manager.packages.x86_64-linux.default
     git
+    ollama-cuda
+    openrgb-with-all-plugins
+  ];
+  services.hardware.openrgb.enable = true;
+
+
+
+
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      libGL
+      xorg.libxcb
+      wayland
+    ];
+  };
+
+  nixpkgs.config.permittedInsecurePackages = [
+    "pnpm-9.15.9"
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
